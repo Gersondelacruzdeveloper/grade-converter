@@ -63,14 +63,17 @@
 
   <script>
     function getGradeFromPercentage(percentage) {
-      if (percentage >= 97) return { letter: "A", value: 4.0, descriptor: "Exceeding" };
-      if (percentage >= 93) return { letter: "A-", value: 3.5, descriptor: "Mastering" };
-      if (percentage >= 87) return { letter: "B", value: 3.0, descriptor: "Proficient" };
-      if (percentage >= 80) return { letter: "B-", value: 2.5, descriptor: "Progressing" };
-      if (percentage >= 73) return { letter: "C", value: 2.0, descriptor: "Limited progress" };
-      if (percentage >= 65) return { letter: "C-", value: 1.5, descriptor: "Progressing at risk" };
-      if (percentage >= 55) return { letter: "D", value: 1.0, descriptor: "Limited evidence" };
-      return { letter: "D-", value: 0.5, descriptor: "No evidence" };
+      percentage = Math.round(percentage); // round up percentages
+
+      if (percentage >= 95 && percentage <= 100) return { letter: "A", value: 4.0, descriptor: "Exceeding" };
+      if (percentage >= 90 && percentage <= 94) return { letter: "A-", value: 3.5, descriptor: "Mastering" };
+      if (percentage >= 85 && percentage <= 89) return { letter: "B", value: 3.0, descriptor: "Proficient" };
+      if (percentage >= 80 && percentage <= 84) return { letter: "B-", value: 2.5, descriptor: "Progressing" };
+      if (percentage >= 75 && percentage <= 79) return { letter: "C", value: 2.0, descriptor: "Limited progress" };
+      if (percentage >= 70 && percentage <= 74) return { letter: "C-", value: 1.5, descriptor: "Progressing at risk" };
+      if (percentage >= 65 && percentage <= 69) return { letter: "D", value: 1.0, descriptor: "Limited evidence" };
+      if (percentage >= 60 && percentage <= 64) return { letter: "D-", value: 0.5, descriptor: "No evidence" };
+      return { letter: "F", value: 0, descriptor: "Failing" };
     }
 
     function showGrade() {
