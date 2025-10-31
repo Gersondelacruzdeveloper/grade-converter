@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      margin-bottom: 15px;
+    }
+    input:focus {
+      border-color: #007bff;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Grade Converter</h2>
+    <input type="number" id="percentageInput" placeholder="Enter percentage (0–100)" />
+    <button onclick="showGrade()">Get Grade</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function getGradeFromPercentage(percentage) {
+      if (percentage >= 97) return { letter: "A", value: 4.0, descriptor: "Exceeding" };
+      if (percentage >= 93) return { letter: "A-", value: 3.5, descriptor: "Mastering" };
+      if (percentage >= 87) return { letter: "B", value: 3.0, descriptor: "Proficient" };
+      if (percentage >= 80) return { letter: "B-", value: 2.5, descriptor: "Progressing" };
+      if (percentage >= 73) return { letter: "C", value: 2.0, descriptor: "Limited progress" };
+      if (percentage >= 65) return { letter: "C-", value: 1.5, descriptor: "Progressing at risk" };
+      if (percentage >= 55) return { letter: "D", value: 1.0, descriptor: "Limited evidence" };
+      return { letter: "D-", value: 0.5, descriptor: "No evidence" };
+    }
+
+    function showGrade() {
+      const percentage = parseFloat(document.getElementById("percentageInput").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(percentage) || percentage < 0 || percentage > 100) {
+        resultDiv.innerHTML = "⚠️ Enter a valid number between 0 and 100.";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      const grade = getGradeFromPercentage(percentage);
+      resultDiv.style.color = "#111";
+      resultDiv.innerHTML = `
+        Letter: <strong>${grade.letter}</strong><br>
+        Numeric Value: <strong>${grade.value}</strong><br>
+        Descriptor: <strong>${grade.descriptor}</strong>
+      `;
+    }
+  </script>
+</body>
+</html>
